@@ -3,7 +3,7 @@
  * @brief CaMykS version 2, CMS master class.
  * @details Engine / Master Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 2.0pre57
+ * @version 2.0pre58
  * @date Creation: Feb 2017
  * @date Modification: Nov 2026
  * @copyright 2017 - 2026 CaMykS Team
@@ -459,6 +459,9 @@ final class CaMykS {
 
         /* Load main dictionary */
         $this->load_engineLocales('');
+
+        /* Load generic units dictionary */
+        $this->load_engineLocales('Generic/Units');
 
         /* Check server requirements */
         $this->check_serverRequirements();
@@ -1047,6 +1050,7 @@ final class CaMykS {
         /* Load PluginLibraryAttribute advanced object libraries */
         $this->load_library('PluginLibraryAttribute/Boolean', 'Objects');
         $this->load_library('PluginLibraryAttribute/Color', 'Objects');
+        $this->load_library('PluginLibraryAttribute/Duration', 'Objects');
         $this->load_library('PluginLibraryAttribute/EmailAddress', 'Objects');
         $this->load_library('PluginLibraryAttribute/IPAddress', 'Objects');
         $this->load_library('PluginLibraryAttribute/ListItem', 'Objects');
