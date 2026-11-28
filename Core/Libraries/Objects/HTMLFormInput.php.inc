@@ -3,9 +3,9 @@
  * @brief HTML Form Input.
  * @details Engine / Object Library
  * @author CaMykS Team <CaMykS.contact@gmail.com>
- * @version 1.0pre5
+ * @version 1.0pre6
  * @date Creation: Mar 2020
- * @date Modification: Oct 2026
+ * @date Modification: Nov 2026
  * @copyright 2020 - 2026 CaMykS Team
  * @note This program is distributed as is - WITHOUT ANY WARRANTY;
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -52,6 +52,7 @@ class HTMLFormInput extends CaMykSLibrary {
         'onkeydown'     => array('type'=>'str', 'default'=>''),
         'onkeyup'       => array('type'=>'str', 'default'=>''),
         'disabled'      => array('type'=>'str', 'default'=>''),
+        'required'      => array('type'=>'special', 'default'=>''),
         'pattern'       => array('type'=>'str', 'default'=>''),
         'list'          => array('type'=>'str', 'default'=>''),
         'autocomplete'  => array('type'=>'str', 'default'=>''),
@@ -170,7 +171,7 @@ class HTMLFormInput extends CaMykSLibrary {
     public function get_fullName(): string {
         $name = $this->params['name'];
         if (!is_null($this->params['language']))
-            $name = '_'.$this->params['language'];
+            $name .= '_'.$this->params['language'];
         if ($this->params['allowMultiple'] === true)
             $name .= '[]';
         return $name;
@@ -331,11 +332,15 @@ class HTMLFormInput extends CaMykSLibrary {
                     if ($this->params[$name] !== '')
                         $html .= ' '.$name.'="'.$this->params[$name].'"';
                 } elseif ($attribute['type'] == 'int') {
-                    if (is_int($this->params[$name]))
+                    if (is_numeric($this->params[$name]))
                         $html .= ' '.$name.'="'.$this->params[$name].'"';
                 }
             }
         }
+
+        /* Add required */
+        if ($this->params['required'] === 'required' || $this->params['required'] === true)
+            $html .= ' required="required"';
 
         /* Add readonly */
         if ($this->params['readonly'] == 'readonly' or $this->params['readonly'] == true)

@@ -3,7 +3,7 @@
  * @brief DurationPluginLibraryAttribute object.
  * @details Engine / Object Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0pre0
+ * @version 1.0pre1
  * @date Creation: Nov 2026
  * @date Modification: Nov 2026
  * @copyright 2026 CaMykS Team
@@ -125,6 +125,28 @@ class DurationPluginLibraryAttribute extends PluginLibraryAttribute {
             'IndexLength'   => $this->params['IndexLength'],
             'IsUnique'      => $this->params['IsUnique'],
         );
+    }
+
+    /**
+     * Load single value from header (supporting combined _val and _unit inputs).
+     * @param string $name
+     * @return mixed
+     */
+    protected function load_valueFromHeader(string $name): mixed {
+        /* Check combined inputs from HTMLForm: {name}_val and {name}_unit */
+        if (isset($_REQUEST[$name.'_val']) && isset($_REQUEST[$name.'_unit'])) {
+            $val = trim($_REQUEST[$name.'_val']);
+            $unit = trim($_REQUEST[$name.'_unit']);
+            if ($val === '')
+                return null;
+            return $this->normalise_duration($val . $unit);
+        }
+
+        /* Check single input */
+        if (!isset($_REQUEST[$name]))
+            return null;
+
+        return $this->normalise_duration($_REQUEST[$name]);
     }
 
     /* Mark: Data access and decomposition methods */
