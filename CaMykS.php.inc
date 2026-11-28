@@ -3,7 +3,7 @@
  * @brief CaMykS version 2, CMS master class.
  * @details Engine / Master Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 2.0pre58
+ * @version 2.0pre59
  * @date Creation: Feb 2017
  * @date Modification: Nov 2026
  * @copyright 2017 - 2026 CaMykS Team
@@ -1056,6 +1056,7 @@ final class CaMykS {
         $this->load_library('PluginLibraryAttribute/ListItem', 'Objects');
         $this->load_library('PluginLibraryAttribute/Name', 'Objects');
         $this->load_library('PluginLibraryAttribute/ObjectId', 'Objects');
+        $this->load_library('PluginLibraryAttribute/PageId', 'Objects');
         $this->load_library('PluginLibraryAttribute/Password', 'Objects');
         $this->load_library('PluginLibraryAttribute/Phone', 'Objects');
         $this->load_library('PluginLibraryAttribute/Price', 'Objects');

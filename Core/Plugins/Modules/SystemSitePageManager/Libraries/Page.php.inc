@@ -3,7 +3,7 @@
  * @brief SystemSitePageManager admin module, Page library.
  * @details Plugin / Module Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0pre1
+ * @version 1.0pre2
  * @date Creation: Oct 2026
  * @date Modification: Nov 2026
  * @copyright 2026 CaMykS Team
@@ -45,7 +45,7 @@ final class Page extends WorkflowModuleLibrary {
         parent::__construct($parent, $id);
 
         /* Define structure & navigation database attributes */
-        $this->define_databaseAttribute('ParentId',                 'ObjectId', 0);
+        $this->define_databaseAttribute('ParentId',                 'PageId',   0);
         $this->define_databaseAttribute('Position',                 'Integer',  0);
         $this->define_databaseAttribute('Template',                 'Text',     '');
         $this->define_databaseAttribute('Theme',                    'Text',     '');
