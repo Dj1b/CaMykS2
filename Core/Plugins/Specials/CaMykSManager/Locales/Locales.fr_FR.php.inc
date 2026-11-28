@@ -115,6 +115,12 @@ $locales = array(
     'Configuration_AdminSettings' => 'Mode administration',
     'Configuration_DatabaseSettings' => 'Base de donn&eacute;es',
     'Configuration_DefaultPluginsSettings' => 'Plugins par d&eacute;faut',
+    'Configuration_DefaultPlugin_AdminLogin' => 'Connexion administration',
+    'Configuration_DefaultPlugin_AdminControlPanel' => 'Panneau d\'administration',
+    'Configuration_DefaultPlugin_AdminFileManager' => 'Gestionnaire de fichiers',
+    'Configuration_DefaultPlugin_NotificationSender' => 'Envoi de notifications',
+    'Configuration_DefaultPlugin_Captcha' => 'Protection Captcha',
+    'Configuration_DefaultPlugin_SpamFilter' => 'Filtre antispam',
     'Configuration_NoneTitle' => 'S&eacute;lectionnez une section &agrave; configurer.',
 
     /* Configuration panel all interface */

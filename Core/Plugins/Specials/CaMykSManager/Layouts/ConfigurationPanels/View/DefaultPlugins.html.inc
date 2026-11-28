@@ -12,24 +12,27 @@
  */
 global $CaMykS;
 
-$plugins = $CaMykS->get_configValue('DefaultPlugins');
+$roles = array('AdminLogin', 'AdminControlPanel', 'AdminFileManager', 'NotificationSender', 'Captcha', 'SpamFilter');
 ?>
 <h3 class="title3">
     <?= $this->get_locale('Configuration_DefaultPluginsSettings'); ?>
 </h3>
-<div class="columns">
-    <?php foreach ($CaMykS->get_pluginTypes() as $pluginType) : ?>
-    <div class="column half">
-        <h2 class="title2">
-            <?= $this->get_locale($pluginType.'s'); ?>
-        </h2>
-        <ul>
-            <?php foreach ($plugins[$pluginType] as $pluginName => $pluginSource) : ?>
-                <li>
-                    <?= $pluginName; ?>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
+<div class="formBlock">
+    <?php foreach ($roles as $role) : ?>
+        <?php $pluginValue = $CaMykS->get_configValue('DefaultPlugin_'.$role, ''); ?>
+        <div class="formElement">
+            <div class="formLabel">
+                <?= $this->get_locale('Configuration_DefaultPlugin_'.$role, $role); ?>
+            </div>
+            <?php if ($pluginValue == '') : ?>
+                <div class="formNoValue">
+                    <?= $this->get_locale('None'); ?>
+                </div>
+            <?php else : ?>
+                <div class="formValue">
+                    <?= $pluginValue; ?>
+                </div>
+            <?php endif; ?>
+        </div>
     <?php endforeach; ?>
 </div>

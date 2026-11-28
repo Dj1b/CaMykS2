@@ -3,7 +3,7 @@
  * @brief CaMykSInstaller special plugin.
  * @details Plugin / Plugin Engine
  * @author CaMykS Team <CaMykS.contact@gmail.com>
- * @version 1.0pre14
+ * @version 1.0pre15
  * @date Creation: May 2021
  * @date Modification: Nov 2026
  * @copyright 2021 - 2026 CaMykS Team
@@ -1110,11 +1110,9 @@ final class CaMykSInstaller extends Plugin {
     private function load_pluginsToInstall() {
         global $CaMykS;
 
-        /* Load configuration */
-        $CaMykS->load_configuration('DefaultPlugins');
-
-        /* Initialise with default plugin configuration */
-        $plugins = $CaMykS->get_configValue('DefaultPlugins');
+        /* Load installation plugins library */
+        $this->load_library('InstallationPlugins');
+        $plugins = InstallationPlugins::get_defaultList();
 
         /* Check LocalStorage manager to be installed */
         if ($this->get_currentConfigurationValue('Website', 'Website_LocalStorage') == 'Database')
