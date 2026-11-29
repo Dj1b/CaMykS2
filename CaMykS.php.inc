@@ -3,7 +3,7 @@
  * @brief CaMykS version 2, CMS master class.
  * @details Engine / Master Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 2.0pre62
+ * @version 2.0pre63
  * @date Creation: Feb 2017
  * @date Modification: Nov 2026
  * @copyright 2017 - 2026 CaMykS Team
@@ -547,6 +547,9 @@ final class CaMykS {
             if ($this->currentModule !== false) {
                 $this->currentModule->initialise();
             }
+        } else {
+            /* Enable action bar in template */
+            $this->currentTemplate->enable_actionBar();
         }
     }
 
