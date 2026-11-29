@@ -3,7 +3,7 @@
  * @brief HTML Form.
  * @details Engine / Object Library
  * @author CaMykS Team <CaMykS.contact@gmail.com>
- * @version 1.0pre6
+ * @version 1.0pre7
  * @date Creation: Mar 2020
  * @date Modification: Nov 2026
  * @copyright 2020 - 2026 CaMykS Team
@@ -340,6 +340,29 @@ class HTMLForm extends CaMykSLibrary {
      */
     public function display_hiddenInput(array $params=array()): void {
         $this->display_input(array_merge(array('type'=>'hidden'), $params));
+    }
+
+    /**
+     * Display submit input.
+     * @param array $params
+     * @return void
+     */
+    public function display_submitInput(array $params=array()): void {
+        $this->display_input(array_merge(array('type'=>'submit', 'name'=>'formSubmit'), $params));
+    }
+
+    /**
+     * Display invisible/hidden submit input to enable form submission on Enter key.
+     * @param array $params
+     * @return void
+     */
+    public function display_hiddenSubmitInput(array $params=array()): void {
+        $this->display_input(array_merge(array(
+            'type'      => 'submit',
+            'name'      => 'formSubmit',
+            'tabindex'  => '-1',
+            'style'     => 'display: none;',
+        ), $params));
     }
 
     /**

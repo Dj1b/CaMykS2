@@ -3,7 +3,7 @@
  * @brief HTML Form Input.
  * @details Engine / Object Library
  * @author CaMykS Team <CaMykS.contact@gmail.com>
- * @version 1.0pre6
+ * @version 1.0pre7
  * @date Creation: Mar 2020
  * @date Modification: Nov 2026
  * @copyright 2020 - 2026 CaMykS Team
@@ -75,6 +75,7 @@ class HTMLFormInput extends CaMykSLibrary {
             'maxlength'             => array('type'=>'int', 'default'=>32),
             'minlength'             => array('type'=>'int', 'default'=>null),
             'size'                  => array('type'=>'int', 'default'=>null),
+            'placeholder'           => array('type'=>'str', 'default'=>''),
         ),
         'textarea' => array(
             'cols'                  => array('type'=>'int', 'default'=>40),

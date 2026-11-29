@@ -4,7 +4,7 @@
  * <br />Abstract library to create module objects to manage data.
  * @details Engine / Object Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0pre10
+ * @version 1.0pre11
  * @date Creation: Jan 2021
  * @date Modification: Nov 2026
  * @copyright 2021 - 2026 CaMykS Team
@@ -132,6 +132,38 @@ abstract class ModuleLibrary extends PluginLibrary {
             return true;
         }
         return $this->load_fromDatabase($language) and $this->load_files($language) and $this->load_temporary();
+    }
+
+    /**
+     * Load object by matching a database field value.
+     * @param string $field
+     * @param mixed $value
+     * @param mixed $language
+     * @return boolean success
+     */
+    public function load_fromField(string $field, mixed $value, mixed $language=true): bool {
+        /* Check if database table is available */
+        if ($this->dbTableName === '')
+            return false;
+
+        /* Build query to search object */
+        $query = new DatabaseQuery('select');
+        $query->add_table($this->dbTableName);
+        $query->add_whereCondition(new DatabaseQueryWhereCondition($field, $value));
+        $query->set_limit(1);
+
+        /* Execute query */
+        if (!$this->execute_DBQuery($query))
+            return false;
+
+        /* Check for matching row */
+        $data = $this->get_DBQueryDataLine();
+        if ($data === false or is_null($data))
+            return false;
+
+        /* Set object id and load complete object */
+        $this->objectId = (int)$data['id'];
+        return $this->load($language);
     }
 
     /**

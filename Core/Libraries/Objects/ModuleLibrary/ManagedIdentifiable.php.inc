@@ -3,7 +3,7 @@
  * @brief ManagedIdentifiableModuleLibrary object.
  * @details Engine / Object Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0pre2
+ * @version 1.0pre3
  * @date Creation: Oct 2026
  * @date Modification: Nov 2026
  * @copyright 2026 CaMykS Team
@@ -85,7 +85,6 @@ class ManagedIdentifiableModuleLibrary extends ManagedModuleLibrary {
      * @return boolean success
      */
     public function load_fromUniqueId(string $uniqueId='', bool $createNew=false): bool {
-
         /* Check empty unique ID value */
         if ($uniqueId == '') {
             if ($createNew) {
@@ -100,25 +99,8 @@ class ManagedIdentifiableModuleLibrary extends ManagedModuleLibrary {
         if (!$this->libraryAttributes['UniqueId']->check_value())
             return false;
 
-        /* Build query to load object */
-        $query = new DatabaseQuery('select');
-        $query->add_table($this->dbTableName);
-        $query->add_whereCondition(new DatabaseQueryWhereCondition('UniqueId', $this->UniqueId));
-
-        /* Execute query */
-        if (!$this->execute_DBQuery($query))
-            return false;
-
-        /* Check has data */
-        if (!($data = $this->get_DBQueryDataLine()))
-            return false;
-
-        /* Load data */
-        $this->objectId = (int)$data['id'];
-        $this->load_fromArray($data);
-
-        /* Return success */
-        return true;
+        /* Load from database using load_fromField */
+        return $this->load_fromField('UniqueId', $this->UniqueId);
     }
 }
 ?>
