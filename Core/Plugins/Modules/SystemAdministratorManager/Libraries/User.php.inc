@@ -3,7 +3,7 @@
  * @brief SystemAdministratorManager admin module, user library.
  * @details Plugin / Module Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0pre4
+ * @version 1.0pre6
  * @date Creation: Feb 2022
  * @date Modification: Nov 2026
  * @copyright 2022 - 2026 CaMykS Team
@@ -68,8 +68,60 @@ final class User extends ManagedModuleLibrary {
         if ($minLength > 0)
             $this->set_attributeParam('Password', 'MinLength', $minLength);
 
+        /* Set dynamic salt using Login */
+        if ($this->Login !== '')
+            $this->set_attributeParam('Password', 'Salt', $this->Login);
+
         /* Perform parent check_data */
-        return parent::check_data($loadPreviousVersion);
+        if (!parent::check_data($loadPreviousVersion))
+            return false;
+
+        /* Check uniqueness of Login */
+        if ($this->Login !== '') {
+            $other = $this->get_newInstance();
+            if ($other->load_fromField('Login', $this->Login) and $other->objectId !== $this->objectId)
+                return false;
+        }
+
+        /* Check uniqueness of Email */
+        if ($this->Email !== '') {
+            $other = $this->get_newInstance();
+            if ($other->load_fromField('Email', $this->Email) and $other->objectId !== $this->objectId)
+                return false;
+        }
+
+        return true;
+    }
+
+    /* Mark: Custom search methods */
+
+    /**
+     * Load user from Login or Email.
+     * @param string $loginOrEmail
+     * @param mixed $language
+     * @return boolean success
+     */
+    public function load_fromLoginOrEmail(string $loginOrEmail, mixed $language=true): bool {
+        if ($this->load_fromField('Login', $loginOrEmail, $language))
+            return true;
+        return $this->load_fromField('Email', $loginOrEmail, $language);
+    }
+
+    /* Mark: Custom authentication methods */
+
+    /**
+     * Check provided password against user password using Login as salt.
+     * @param string $password
+     * @return boolean result
+     */
+    public function check_password(string $password): bool {
+        global $CaMykS;
+
+        /* Load password tool library */
+        $CaMykS->load_library('password', 'Tools');
+
+        /* Check password */
+        return password_check($password, $this->Password, null, $this->Login);
     }
 }
 ?>
