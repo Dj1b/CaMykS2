@@ -3,7 +3,7 @@
  * @brief CaMykS version 2, CMS master class.
  * @details Engine / Master Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 2.0pre59
+ * @version 2.0pre61
  * @date Creation: Feb 2017
  * @date Modification: Nov 2026
  * @copyright 2017 - 2026 CaMykS Team
@@ -235,16 +235,10 @@ final class CaMykS {
     private ?Template $currentTemplate = null;
 
     /**
-     * @var Plugin|null $manager
-     * @brief Link to manager special plugin.
+     * @var Plugin|null $currentModule
+     * @brief Link to current module or special plugin.
      */
-    private ?Plugin $manager = null;
-
-    /**
-     * @var Plugin|null $installer
-     * @brief Link to installer special plugin.
-     */
-    private ?Plugin $installer = null;
+    private ?Plugin $currentModule = null;
 
     /**
      * @var mixed $layoutContext
@@ -284,7 +278,7 @@ final class CaMykS {
 
         if ($variableName === 'LocalStorage')
             return $this->localStorage;
-        if (in_array($variableName, array('mode', 'databaseConnection', 'currentLanguage', 'currentTheme', 'currentTemplate', 'HTMLPage', 'manager', 'installer', 'localStorage', 'errorHandler', 'corePluginLink', 'sharedPluginLink', 'coreAssetLink')))
+        if (in_array($variableName, array('mode', 'databaseConnection', 'currentLanguage', 'currentTheme', 'currentTemplate', 'currentModule', 'HTMLPage', 'localStorage', 'errorHandler', 'corePluginLink', 'sharedPluginLink', 'coreAssetLink')))
             return $this->$variableName;
 
         return null;
@@ -544,6 +538,16 @@ final class CaMykS {
 
         /* Run onAdminPageLoad event handlers */
         $this->run_eventHandlers('onAdminPageLoad');
+
+        /* Check if admin user is logged in */
+        if (!$this->check_adminUser() or http_getStringRequest('AdminAction') === 'Logout') {
+            /* Load and initialise admin login special plugin */
+            $loginPlugin = $this->get_configValue('DefaultPlugin_AdminLogin', 'System:CaMykSAdminLogin');
+            $this->currentModule = &$this->get_plugin($loginPlugin, 'Special', true);
+            if ($this->currentModule !== false) {
+                $this->currentModule->initialise();
+            }
+        }
     }
 
     /**
@@ -607,7 +611,7 @@ final class CaMykS {
         $this->load_currentLanguage();
 
         /* Load manager plugin */
-        $this->manager = &$this->get_plugin('CaMykSManager', 'Special', true, 'System');
+        $this->currentModule = &$this->get_plugin('CaMykSManager', 'Special', true, 'System');
 
         /* Load template */
         $this->currentTemplate = &$this->get_template('AdminPage', true, 'System');
@@ -619,7 +623,7 @@ final class CaMykS {
         $this->currentTheme->load_adminStyleFiles();
 
         /* Initialise manager */
-        $this->manager->initialise();
+        $this->currentModule->initialise();
     }
 
     /**
@@ -646,7 +650,7 @@ final class CaMykS {
         $this->load_currentLanguage();
 
         /* Load installer plugin */
-        $this->installer = &$this->get_plugin('CaMykSInstaller', 'Special', true, 'System');
+        $this->currentModule = &$this->get_plugin('CaMykSInstaller', 'Special', true, 'System');
 
         /* Load template */
         $this->currentTemplate = &$this->get_template('AdminPage', true, 'System');
@@ -658,7 +662,7 @@ final class CaMykS {
         $this->currentTheme->load_adminStyleFiles('Inserted');
 
         /* Initialise installer */
-        $this->installer->initialise();
+        $this->currentModule->initialise();
     }
 
     /* Mark: CaMykS display methods */
@@ -734,21 +738,21 @@ final class CaMykS {
 
                 break;
             case CAMYKS_MODE_ADMIN:
-                /* Display module in admin module */
-
+                /* Check if user is logged in */
+                if (!$this->check_adminUser() and !is_null($this->currentModule)) {
+                    $this->currentModule->display();
+                } else {
+                    /* Display admin module */
+                }
                 break;
             case CAMYKS_MODE_REQUEST:
                 /* */
 
                 break;
             case CAMYKS_MODE_MANAGER:
-                /* Display manager */
-                $this->manager->display();
-
-                break;
             case CAMYKS_MODE_INSTALL:
-                /* Display installer */
-                $this->installer->display();
+                /* Display current module */
+                $this->currentModule?->display();
 
                 break;
         }
@@ -866,6 +870,33 @@ final class CaMykS {
 
         /* Return value */
         return $v;
+    }
+
+    /* Mark: Admin user session methods */
+
+    /**
+     * Check if an admin user is currently logged in.
+     * @return boolean
+     */
+    public function check_adminUser(): bool {
+        return !empty($this->get_sessionValue('Admin_User'));
+    }
+
+    /**
+     * Return current admin user data or null.
+     * @return array|null
+     */
+    public function get_adminUser(): ?array {
+        return $this->get_sessionValue('Admin_User');
+    }
+
+    /**
+     * Return current admin user ID.
+     * @return integer
+     */
+    public function get_adminUserId(): int {
+        $user = $this->get_adminUser();
+        return is_array($user) ? (int)($user['id'] ?? 0) : 0;
     }
 
     /* Mark: Page parameters methods */
@@ -1491,13 +1522,13 @@ final class CaMykS {
      * @todo
      */
     private function load_systemPlugins(): void {
-        foreach ($this->systemPlugins as $plugin) {
-            $plugin = $this->get_plugin($plugin['Name'], $plugin['Type'], true, $plugin['Location']);
+        foreach ($this->systemPlugins as $pluginData) {
+            $instance = $this->get_plugin($pluginData['Name'], $pluginData['Type'], true, $pluginData['Location']);
 
             /* Check plugin loading */
-            if ($plugin === false) {
+            if ($instance === false) {
                 /* Throw fatal error */
-                $this->trigger_error('CaMykS', 101, 'CaMykS can\'t load system required plugin '.$plugin['Name'].'.', '', __FILE__, __LINE__-3, true);
+                $this->trigger_error('CaMykS', 101, 'CaMykS can\'t load system required plugin '.$pluginData['Name'].'.', '', __FILE__, __LINE__-3, true);
             }
 
             /* Check plugin is installed */
@@ -1510,7 +1541,7 @@ final class CaMykS {
      */
     private function load_websitePlugins(): void {
         /* Load plugin manager */
-        $pluginManager = $this->get_module('SystemPluginManager');
+        $pluginManager = $this->get_module('SystemPluginManager', true);
 
         /* Load enabled plugins list from plugin manager */
         $enabledPlugins = $pluginManager->get_enabledPluginList();
@@ -1524,6 +1555,9 @@ final class CaMykS {
             } else {
                 /* Store installed version in plugin instance */
                 $instance->set_installedVersion($plugin->Version);
+
+                /* Initialise plugin */
+                $instance->initialise();
             }
         }
     }
@@ -2400,6 +2434,12 @@ final class CaMykS {
 
         /* Try to connect */
         if (!$this->databaseConnection->open_connection()) {
+            /* Throw a fatal error */
+
+        }
+
+        /* Select database */
+        if (!$this->databaseConnection->select_database()) {
             /* Throw a fatal error */
 
         }

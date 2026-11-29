@@ -146,10 +146,10 @@ final class AdminPage extends Template {
         switch ($CaMykS->mode) {
             case CAMYKS_MODE_ADMIN:
                 /* Admin mode */
-                return '';
+                return dirname(client_getCurrentURL()).'/'.$CaMykS->get_configValue('Admin_EntryPoint', 'admin.php');
             case CAMYKS_MODE_MANAGER:
                 /* Manager mode */
-                return $CaMykS->manager->get_homeLink();
+                return $CaMykS->currentModule ? $CaMykS->currentModule->get_homeLink() : '';
             case CAMYKS_MODE_INSTALL:
                 /* Install mode */
                 return '';
@@ -169,10 +169,10 @@ final class AdminPage extends Template {
         switch ($CaMykS->mode) {
             case CAMYKS_MODE_ADMIN:
                 /* Admin mode */
-                return '';
+                return dirname(client_getCurrentURL()).'/'.$CaMykS->get_configValue('Admin_EntryPoint', 'admin.php').'?AdminAction=Logout';
             case CAMYKS_MODE_MANAGER:
                 /* Manager mode */
-                return $CaMykS->manager->get_logoutLink();
+                return $CaMykS->currentModule ? $CaMykS->currentModule->get_logoutLink() : '';
             case CAMYKS_MODE_INSTALL:
                 /* Install mode */
                 return '';
