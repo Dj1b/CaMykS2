@@ -3,7 +3,7 @@
  * @brief CaMykS version 2, CMS master class.
  * @details Engine / Master Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 2.0pre61
+ * @version 2.0pre62
  * @date Creation: Feb 2017
  * @date Modification: Nov 2026
  * @copyright 2017 - 2026 CaMykS Team
@@ -64,7 +64,7 @@ final class CaMykS {
      * @var array $plugins
      * @brief Loaded plugins.
      */
-    private array $plugins = array('Components'=>array(), 'Modules'=>array(), 'Templates'=>array(), 'Themes'=>array());
+    private array $plugins = array('Components'=>array(), 'Modules'=>array(), 'Templates'=>array(), 'Themes'=>array(), 'Utilities'=>array());
 
     /**
      * @var array $systemPlugins
@@ -541,9 +541,9 @@ final class CaMykS {
 
         /* Check if admin user is logged in */
         if (!$this->check_adminUser() or http_getStringRequest('AdminAction') === 'Logout') {
-            /* Load and initialise admin login special plugin */
+            /* Load and initialise admin login utility plugin */
             $loginPlugin = $this->get_configValue('DefaultPlugin_AdminLogin', 'System:CaMykSAdminLogin');
-            $this->currentModule = &$this->get_plugin($loginPlugin, 'Special', true);
+            $this->currentModule = &$this->get_utility($loginPlugin, true);
             if ($this->currentModule !== false) {
                 $this->currentModule->initialise();
             }
@@ -611,7 +611,7 @@ final class CaMykS {
         $this->load_currentLanguage();
 
         /* Load manager plugin */
-        $this->currentModule = &$this->get_plugin('CaMykSManager', 'Special', true, 'System');
+        $this->currentModule = &$this->get_utility('CaMykSManager', true, 'System');
 
         /* Load template */
         $this->currentTemplate = &$this->get_template('AdminPage', true, 'System');
@@ -650,7 +650,7 @@ final class CaMykS {
         $this->load_currentLanguage();
 
         /* Load installer plugin */
-        $this->currentModule = &$this->get_plugin('CaMykSInstaller', 'Special', true, 'System');
+        $this->currentModule = &$this->get_utility('CaMykSInstaller', true, 'System');
 
         /* Load template */
         $this->currentTemplate = &$this->get_template('AdminPage', true, 'System');
@@ -1167,7 +1167,7 @@ final class CaMykS {
         }
 
         /* Define plugins folder */
-        $folder = ucwords(strtolower($type)).'s';
+        $folder = strtolower($type) === 'utility' ? 'Utilities' : ucwords(strtolower($type)).'s';
 
         /* Build full class name */
         $class = 'CaMykS2\\Plugins\\'.$folder.'\\'.$name.'\\'.$name;
@@ -1262,6 +1262,16 @@ final class CaMykS {
     }
 
     /**
+     * Load utility.
+     * @param string $name
+     * @param string $location
+     * @return Plugin|false
+     */
+    public function load_utility(string $name, ?string $location=null): Plugin|false {
+        return $this->load_plugin($name, 'Utility', $location);
+    }
+
+    /**
      * Return link to stored plugin object.
      * @param string $name
      * @param string $type
@@ -1278,7 +1288,7 @@ final class CaMykS {
         }
 
         /* Define plugins folder */
-        $folder = ucwords(strtolower($type)).'s';
+        $folder = strtolower($type) === 'utility' ? 'Utilities' : ucwords(strtolower($type)).'s';
 
         /* Check is in loaded plugin */
         if (isset($this->plugins[$folder][$name]))
@@ -1339,6 +1349,17 @@ final class CaMykS {
      */
     public function &get_template(string $name, bool $autoLoad=false, ?string $location=null): Template|false {
         return $this->get_plugin($name, 'Template', $autoLoad, $location);
+    }
+
+    /**
+     * Return link to utility object.
+     * @param string $name
+     * @param boolean $autoLoad
+     * @param string $location
+     * @return Plugin|false
+     */
+    public function &get_utility(string $name, bool $autoLoad=false, ?string $location=null): Plugin|false {
+        return $this->get_plugin($name, 'Utility', $autoLoad, $location);
     }
 
     /**

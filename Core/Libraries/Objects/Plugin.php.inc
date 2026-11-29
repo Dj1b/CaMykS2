@@ -4,7 +4,7 @@
  * <br />Parent object for Component, Module, Template, Theme.
  * @details Engine / Object Library
  * @author CaMykS Team <camyks.contact@gmail.com>
- * @version 1.0pre23
+ * @version 1.0pre24
  * @date Creation: Nov 2019
  * @date Modification: Nov 2026
  * @copyright 2019 - 2026 CaMykS Team
@@ -38,7 +38,7 @@ abstract class Plugin extends CaMykSLibrary {
 
     /**
      * @var string $pluginType
-     * @brief Plugin type, values are "Component", "Module", "Special", "Template", "Theme".
+     * @brief Plugin type, values are "Component", "Module", "Template", "Theme", "Utility".
      */
     protected string $pluginType;
 
@@ -316,6 +316,8 @@ abstract class Plugin extends CaMykSLibrary {
      * @return string
      */
     protected function get_typeFolder(): string {
+        if (strtolower($this->pluginType) === 'utility')
+            return 'Utilities';
         return ucwords(strtolower($this->pluginType.'s'));
     }
 
