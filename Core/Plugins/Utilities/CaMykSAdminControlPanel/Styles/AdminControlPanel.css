@@ -1,0 +1,209 @@
+/**
+ * @brief CaMykSAdminControlPanel CSS styles.
+ * @details Modern card grid layout with light & dark theme adaptive styling.
+ * @author CaMykS Team
+ * @copyright 2026 CaMykS Team
+ */
+
+:root {
+    /* Base & Surfaces */
+    --background-color: #f9f9f9;
+    --surface-color: #ffffff;
+    --surface-alt-color: #f3f0fa;
+    --border-color: #e6e2f0;
+
+    /* Primary colors */
+    --primary-color: #5d4d96;
+    --primary-dark-color: #352b5a;
+    --primary-light-color: #f0ecfa;
+    --primary-lightest-color: #ece6f8;
+
+    /* Accent colors */
+    --accent-color: #fbc02a;
+    --accent-dark-color: #d49d18;
+    --accent-light-color: #fff8e1;
+
+    /* Text colors */
+    --text-color: #2c2838;
+    --text-muted-color: #6a6a75;
+    --text-light-color: #e2dbf7;
+    --text-inverted-color: #ffffff;
+
+    /* Card specific mappings & filters */
+    --card-bg: var(--surface-color);
+    --card-border: var(--border-color);
+    --card-hover-bg: var(--surface-color);
+    --card-hover-border: var(--primary-color);
+    --icon-bg: var(--surface-alt-color);
+    --icon-border: #e8e2f5;
+    --icon-filter: invert(33%) sepia(35%) saturate(1210%) hue-rotate(215deg) brightness(91%) contrast(88%);
+    --icon-hover-bg: var(--primary-lightest-color);
+    --icon-hover-border: var(--primary-color);
+    --icon-hover-filter: invert(33%) sepia(35%) saturate(1210%) hue-rotate(215deg) brightness(91%) contrast(88%);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --shadow-hover: 0 4px 14px rgba(93, 77, 150, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Container */
+.controlPanel {
+    width: 100%;
+    margin: 0;
+    padding: 30px 0 60px;
+    box-sizing: border-box;
+}
+
+/* Category Section */
+.controlPanel .category {
+    margin-bottom: 40px;
+}
+
+.controlPanel .category:last-child {
+    margin-bottom: 0;
+}
+
+.controlPanel .category .title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--primary-dark-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.controlPanel .category .title .icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.controlPanel .category .title .icon img,
+.controlPanel .category .title .icon svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: var(--icon-filter);
+}
+
+/* Module Grid */
+.controlPanel .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+/* Module Card */
+.controlPanel .card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.controlPanel .card:hover {
+    background: var(--card-hover-bg);
+    border-color: var(--card-hover-border);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Card Icon */
+.controlPanel .card .icon {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background: var(--icon-bg);
+    border: 1px solid var(--icon-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.controlPanel .card .icon img,
+.controlPanel .card .icon svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: var(--icon-filter);
+    transition: filter 0.2s ease;
+}
+
+.controlPanel .card:hover .icon {
+    background: var(--icon-hover-bg);
+    border-color: var(--icon-hover-border);
+}
+
+.controlPanel .card:hover .icon img,
+.controlPanel .card:hover .icon svg {
+    filter: var(--icon-hover-filter);
+}
+
+/* Card Body */
+.controlPanel .card .body {
+    flex: 1;
+    min-width: 0;
+}
+
+.controlPanel .card .body .title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+}
+
+.controlPanel .card:hover .body .title {
+    color: var(--primary-dark-color);
+}
+
+.controlPanel .card .body .description {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted-color);
+    margin: 0;
+    padding: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.2s ease;
+}
+
+.controlPanel .card:hover .body .description {
+    color: var(--text-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .controlPanel {
+        padding: 20px 14px 40px;
+    }
+    .controlPanel .grid {
+        grid-template-columns: 1fr;
+    }
+}
