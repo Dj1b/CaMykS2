@@ -11,6 +11,9 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 $locales = array(
+    /* Generic plugin infos */
+    'PluginTitle' => 'Administrateurs',
+    'PluginDesc' => 'Gestion des comptes administrateurs, des groupes et des droits d\'accès.',
 
     /* Errors */
     'Error_AdminUserEmailIsEmpty' => 'L\'adresse e-mail de l\'administrateur ne peut pas être vide.',

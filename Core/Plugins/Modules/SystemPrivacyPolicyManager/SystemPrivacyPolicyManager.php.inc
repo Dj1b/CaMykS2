@@ -32,5 +32,20 @@ final class SystemPrivacyPolicyManager extends AdminModule {
         /* Define libraries */
         $this->libraries = array('Configuration', 'SiteIdentity');
     }
+
+    /* Mark: Admin control panel methods */
+
+    /**
+     * Return button for admin control panel.
+     * @return false|array
+     */
+    public function get_adminControlPanelButton(): false|array {
+        return array(
+            'title'         => $this->get_locale('PluginTitle'),
+            'description'   => $this->get_locale('PluginDesc'),
+            'icon'          => $this->get_fileURL('Identity/Icon.svg'),
+            'category'      => 'monitoring',
+        );
+    }
 }
 ?>

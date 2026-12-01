@@ -11,6 +11,10 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 $locales = array(
+    /* Generic plugin infos */
+    'PluginTitle' => 'Identifiants uniques',
+    'PluginDesc' => 'Génération et gestion des identifiants uniques système.',
+
     /* Plugin title */
     'Title' => 'ID Uniques',
 

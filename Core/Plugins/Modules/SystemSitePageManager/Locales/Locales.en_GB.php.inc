@@ -11,6 +11,10 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 $locales = array(
+    /* Generic plugin infos */
+    'PluginTitle' => 'Page Manager',
+    'PluginDesc' => 'Manage website pages, navigation tree and layouts.',
+
     /* First page */
     'FirstPage_Name'  => 'home',
     'FirstPage_Title' => 'Home',

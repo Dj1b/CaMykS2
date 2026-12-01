@@ -11,6 +11,10 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 $locales = array(
+    /* Generic plugin infos */
+    'PluginTitle' => 'Configuration',
+    'PluginDesc' => 'Paramètres généraux du site, valeurs par défaut et préférences globales.',
+
     /* Website configuration */
     'WebsiteConfiguration' => 'Param&egrave;tres du site',
     'Title' => 'Titre',

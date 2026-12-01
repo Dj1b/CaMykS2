@@ -11,6 +11,10 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 $locales = array(
+    /* Generic plugin infos */
+    'PluginTitle' => 'Gestion des pages',
+    'PluginDesc' => 'Gestion des pages, de l\'arborescence et de l\'agencement du site.',
+
     /* First page */
     'FirstPage_Name'  => 'accueil',
     'FirstPage_Title' => 'Accueil',
