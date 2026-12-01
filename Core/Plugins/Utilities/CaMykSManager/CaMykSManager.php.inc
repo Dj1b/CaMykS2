@@ -239,7 +239,6 @@ final class CaMykSManager extends Plugin {
         $CaMykS->set_configValue('Website_Name', $this->libraryName);
         $CaMykS->set_configValue('Website_Title', 'Website Manager');
         $CaMykS->set_configValue('Website_URL', dirname($this->get_homeLink()).'/');
-        $CaMykS->set_configValue('Admin_HeaderLogoFile', $this->get_fileURL('Images/Header/Banner.svg'));
 
         /* Load locales */
         $this->load_locales();

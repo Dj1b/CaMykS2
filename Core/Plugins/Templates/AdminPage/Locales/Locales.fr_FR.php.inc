@@ -11,7 +11,7 @@
  * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 $locales = array(
-    'HeaderTitle' => 'Administration du site <br />%s',
+    'HeaderTitle' => 'Administration du site',
 
     /* Action bar buttons */
     'Home' => 'Accueil',

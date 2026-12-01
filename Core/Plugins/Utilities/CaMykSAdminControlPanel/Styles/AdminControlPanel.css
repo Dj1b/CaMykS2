@@ -5,45 +5,6 @@
  * @copyright 2026 CaMykS Team
  */
 
-:root {
-    /* Base & Surfaces */
-    --background-color: #f9f9f9;
-    --surface-color: #ffffff;
-    --surface-alt-color: #f3f0fa;
-    --border-color: #e6e2f0;
-
-    /* Primary colors */
-    --primary-color: #5d4d96;
-    --primary-dark-color: #352b5a;
-    --primary-light-color: #f0ecfa;
-    --primary-lightest-color: #ece6f8;
-
-    /* Accent colors */
-    --accent-color: #fbc02a;
-    --accent-dark-color: #d49d18;
-    --accent-light-color: #fff8e1;
-
-    /* Text colors */
-    --text-color: #2c2838;
-    --text-muted-color: #6a6a75;
-    --text-light-color: #e2dbf7;
-    --text-inverted-color: #ffffff;
-
-    /* Card specific mappings & filters */
-    --card-bg: var(--surface-color);
-    --card-border: var(--border-color);
-    --card-hover-bg: var(--surface-color);
-    --card-hover-border: var(--primary-color);
-    --icon-bg: var(--surface-alt-color);
-    --icon-border: #e8e2f5;
-    --icon-filter: invert(33%) sepia(35%) saturate(1210%) hue-rotate(215deg) brightness(91%) contrast(88%);
-    --icon-hover-bg: var(--primary-lightest-color);
-    --icon-hover-border: var(--primary-color);
-    --icon-hover-filter: invert(33%) sepia(35%) saturate(1210%) hue-rotate(215deg) brightness(91%) contrast(88%);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-    --shadow-hover: 0 4px 14px rgba(93, 77, 150, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
 /* Container */
 .controlPanel {
     width: 100%;
@@ -103,8 +64,8 @@
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 18px 16px;
     text-decoration: none;
@@ -119,8 +80,8 @@
 }
 
 .controlPanel .card:hover {
-    background: var(--card-hover-bg);
-    border-color: var(--card-hover-border);
+    background: var(--surface-color);
+    border-color: var(--primary-color);
     box-shadow: var(--shadow-hover);
 }
 
@@ -130,8 +91,8 @@
     width: 58px;
     height: 58px;
     border-radius: 12px;
-    background: var(--icon-bg);
-    border: 1px solid var(--icon-border);
+    background: var(--surface-alt-color);
+    border: 1px solid var(--border-subtle-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -150,8 +111,8 @@
 }
 
 .controlPanel .card:hover .icon {
-    background: var(--icon-hover-bg);
-    border-color: var(--icon-hover-border);
+    background: var(--primary-lightest-color);
+    border-color: var(--primary-color);
 }
 
 .controlPanel .card:hover .icon img,

@@ -171,7 +171,6 @@ final class CaMykSInstaller extends Plugin {
         //$CaMykS->set_configValue('Website_Name', $this->libraryName);
         $CaMykS->set_configValue('Website_Title', 'Website Installer');
         $CaMykS->set_configValue('Website_URL', dirname($this->get_actionLink()).'/');
-        $CaMykS->set_configValue('Admin_HeaderLogoFile', $this->get_filePath('Images/Banner.svg'));
 
         /* Load current configuration */
         $this->load_currentConfiguration();

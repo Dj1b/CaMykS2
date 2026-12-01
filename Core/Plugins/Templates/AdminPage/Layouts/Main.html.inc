@@ -24,12 +24,25 @@ global $CaMykS;
                         <?php if ($CaMykS->mode === CAMYKS_MODE_INSTALL) : ?>
                             <?= file_get_contents($this->get_headerLogo()); ?>
                         <?php else : ?>
-                            <img src="<?= $this->get_headerLogo(); ?>" alt="<?= $this->get_headerTitle(); ?>" title="<?= $this->get_headerTitle(); ?>" />
+                            <img src="<?= $this->get_headerLogo(); ?>" alt="<?= htmlspecialchars($this->get_headerTitle()); ?>" title="<?= htmlspecialchars($this->get_headerTitle()); ?>" />
                         <?php endif; ?>
                     </div>
                 <?php else : ?>
-                    <div class="title">
-                        <?= $this->get_headerTitle(); ?>
+                    <div class="banner">
+                        <div class="brand">
+                            <?php if ($CaMykS->mode === CAMYKS_MODE_INSTALL) : ?>
+                                <?= file_get_contents($this->get_filePath('Images/Logo.svg')); ?>
+                            <?php else : ?>
+                                <img src="<?= $this->get_fileURL('Images/Logo.svg'); ?>" alt="<?= CAMYKS_NAME; ?>" />
+                            <?php endif; ?>
+                        </div>
+                        <div class="separator" aria-hidden="true"></div>
+                        <div class="label">
+                            <div class="main"><?= $this->get_headerBannerTitle(); ?></div>
+                            <?php if (($subtitle = $this->get_headerBannerSubtitle()) !== '') : ?>
+                                <div class="sub"><?= htmlspecialchars($subtitle); ?></div>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 <?php endif; ?>
                 <div class="infos">
@@ -67,7 +80,7 @@ global $CaMykS;
     <?php if ($this->actionBarStatus) : ?>
         <div class="button menu">
             <a href="javascript:AdminPage.toggle_adminMenu();" class="noSize">
-                <img src="<?= $this->get_fileURL('Images/ActionBarButtons/Menu.png'); ?>" alt="<?= $this->get_locale('Menu'); ?>" title="<?= $this->get_locale('Menu'); ?>" />
+                <img src="<?= $this->get_fileURL('Images/ActionBarButtons/Menu.svg'); ?>" alt="<?= $this->get_locale('Menu'); ?>" title="<?= $this->get_locale('Menu'); ?>" />
             </a>
         </div>
         <div class="button home">
