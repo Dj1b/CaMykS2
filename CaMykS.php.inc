@@ -550,6 +550,24 @@ final class CaMykS {
         } else {
             /* Enable action bar in template */
             $this->currentTemplate->enable_actionBar();
+
+            /* Check for requested admin module */
+            $moduleName = http_getStringRequest('module', http_getStringRequest('AdminModule', ''));
+
+            if ($moduleName !== '') {
+                /* Load requested module */
+                $this->currentModule = &$this->get_module($moduleName, true);
+                if ($this->currentModule !== false) {
+                    $this->currentModule->initialise();
+                }
+            } else {
+                /* Load default admin control panel */
+                $controlPanel = $this->get_configValue('DefaultPlugin_AdminControlPanel', 'System:CaMykSAdminControlPanel');
+                $this->currentModule = &$this->get_utility($controlPanel, true);
+                if ($this->currentModule !== false) {
+                    $this->currentModule->initialise();
+                }
+            }
         }
     }
 
@@ -741,11 +759,12 @@ final class CaMykS {
 
                 break;
             case CAMYKS_MODE_ADMIN:
-                /* Check if user is logged in */
+                /* Check if user is logged in or login module is active */
                 if (!$this->check_adminUser() and !is_null($this->currentModule)) {
                     $this->currentModule->display();
                 } else {
-                    /* Display admin module */
+                    /* Display admin module or control panel */
+                    $this->currentModule?->display();
                 }
                 break;
             case CAMYKS_MODE_REQUEST:
@@ -1432,6 +1451,46 @@ final class CaMykS {
     }
 
     /**
+     * Return enabled module list, optionally filtered by module sub-type.
+     * @param string|null $moduleSubType
+     * @return array
+     */
+    public function get_enabledModules(?string $moduleSubType=null): array {
+        /* Initialise module list */
+        $modules = array();
+
+        /* Retrieve enabled modules via SystemPluginManager if database connection is active */
+        $pluginManager = $this->get_module('SystemPluginManager');
+        if ($pluginManager !== false and !is_null($this->databaseConnection)) {
+            $enabledPlugins = $pluginManager->get_enabledPluginList('Module');
+            foreach ($enabledPlugins as $pluginInfo) {
+                $module = $this->get_plugin($pluginInfo->Name, 'Module', true, $pluginInfo->Location);
+                if ($module !== false)
+                    $modules[$pluginInfo->Name] = $module;
+            }
+        } else {
+            /* Fallback to currently loaded modules */
+            $modules = $this->plugins['Modules'];
+        }
+
+        /* Filter by module sub-type if requested */
+        if (!is_null($moduleSubType) and $moduleSubType !== '') {
+            $filteredModules = array();
+            foreach ($modules as $name => $module) {
+                if (method_exists($module, 'get_moduleType') and $module->get_moduleType() === $moduleSubType) {
+                    $filteredModules[$name] = $module;
+                } elseif (isset($module->moduleType) and $module->moduleType === $moduleSubType) {
+                    $filteredModules[$name] = $module;
+                }
+            }
+            return $filteredModules;
+        }
+
+        /* Return enabled modules */
+        return $modules;
+    }
+
+    /**
      * Return available module title list.
      * @param array $params
      * @return array
@@ -1443,23 +1502,24 @@ final class CaMykS {
         /* Merge params */
         $params = array_merge($defaultParams, $params);
 
-        /* Initialise plugins */
-        $plugins = array();
+        /* Load all available modules */
+        $modules = $this->get_availablePlugins(array_merge($params, array('PluginType'=>'Module')));
 
-        /* Check for admin modules */
-        if (is_null($params['Type']) or $params['Type'] == 'Admin')
-            $plugins = array_merge($plugins, $this->get_availablePlugins(array_merge($params, array('PluginType'=>'Module', 'PluginSubType'=>'Admin'))));
-
-        /* Check for content modules */
-        if (is_null($params['Type']) or $params['Type'] == 'Content')
-            $plugins = array_merge($plugins, $this->get_availablePlugins(array_merge($params, array('PluginType'=>'Module', 'PluginSubType'=>'Content'))));
-
-        /* Check for tool modules */
-        if (is_null($params['Type']) or $params['Type'] == 'Tool')
-            $plugins = array_merge($plugins, $this->get_availablePlugins(array_merge($params, array('PluginType'=>'Module', 'PluginSubType'=>'Tool'))));
+        /* Filter by module type if requested */
+        if (!is_null($params['Type']) and $params['Type'] !== '') {
+            $filteredModules = array();
+            foreach ($modules as $name => $module) {
+                if (method_exists($module, 'get_moduleType') and $module->get_moduleType() === $params['Type']) {
+                    $filteredModules[$name] = $module;
+                } elseif (isset($module->moduleType) and $module->moduleType === $params['Type']) {
+                    $filteredModules[$name] = $module;
+                }
+            }
+            return $filteredModules;
+        }
 
         /* Return module list */
-        return $plugins;
+        return $modules;
     }
 
     /**
@@ -1502,7 +1562,7 @@ final class CaMykS {
         $plugins = array();
 
         /* Check plugin type */
-        if ($params['PluginSubType'] !== '');
+        if ($params['PluginSubType'] !== '')
             $params['PluginSubType'] = '/'.$params['PluginSubType'];
 
         /* Build folders following locations */
@@ -1817,6 +1877,34 @@ final class CaMykS {
 
         /* Return base url from mode */
         return url_getBaseURLFromMode($URLMode, $this->websiteURL);
+    }
+
+    /**
+     * Return HTML admin mode link.
+     * @param string|null $module
+     * @param array $params
+     * @param string|null $URLMode
+     * @return string
+     */
+    public function get_adminLink(?string $module=null, array $params=array(), ?string $URLMode=null): string {
+        $entryPoint = $this->get_configValue('Admin_EntryPoint', 'admin.php');
+        $link = $this->get_baseURL($URLMode) . $entryPoint;
+
+        $queryParams = array();
+        if (!empty($module)) {
+            $queryParams['module'] = $module;
+        }
+        foreach ($params as $key => $value) {
+            if ($key !== '') {
+                $queryParams[$key] = $value;
+            }
+        }
+
+        if (!empty($queryParams)) {
+            $link .= '?' . http_build_query($queryParams);
+        }
+
+        return $link;
     }
 
     /**

@@ -37,6 +37,14 @@ abstract class Module extends Plugin {
     protected bool $hasWorkflow = false;
 
     /**
+     * Return module type.
+     * @return string|null
+     */
+    public function get_moduleType(): ?string {
+        return $this->moduleType;
+    }
+
+    /**
      * Class constructor.
      * @param string $location
      * @return void

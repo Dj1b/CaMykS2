@@ -36,19 +36,11 @@ abstract class AdminModule extends Module {
      * @return false|array
      */
     public function get_adminControlPanelButton(): false|array {
-        return false;
-
         return array(
-            /*
-            array(
-                'title'         => '',
-                'description'   => '',
-                'icon'          => '',
-                'category'      => '',
-                'categoryTitle' => '', // Optional : to be defined only for non-generic categories
-                'defaultURL'    => '', // Optional : to be defined only for special default URL
-            ),
-            */
+            'title'         => $this->get_locale('PluginTitle'),
+            'description'   => $this->get_locale('PluginDesc'),
+            'icon'          => $this->get_fileURL('Identity/Icon.svg'),
+            'category'      => 'other',
         );
     }
 }

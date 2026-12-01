@@ -501,6 +501,10 @@ abstract class Plugin extends CaMykSLibrary {
     public function check_locale(string $locale=''): bool {
         global $CaMykS;
 
+        /* Load plugin locales in CaMykS */
+        if (!$this->load_locales())
+            return false;
+
         /* Check locale in CaMykS object */
         return $CaMykS->check_locale($locale, $this->libraryName);
     }
@@ -513,6 +517,9 @@ abstract class Plugin extends CaMykSLibrary {
      */
     public function get_locale(string $locale='', mixed $data=null): string {
         global $CaMykS;
+
+        /* Load plugin locales in CaMykS */
+        $this->load_locales();
 
         /* Return locale from CaMykS object */
         return $CaMykS->get_locale($locale, $this->libraryName, $data);
@@ -568,6 +575,10 @@ abstract class Plugin extends CaMykSLibrary {
     public function get_filePath(string $filePath): string|false {
         global $CaMykS;
 
+        /* Ensure plugin path is defined */
+        if (!isset($this->pluginPath))
+            $this->define_locationAndPath();
+
         /* Complete file path */
         $filePath = $this->pluginPath.$filePath;
 
@@ -617,6 +628,10 @@ abstract class Plugin extends CaMykSLibrary {
             $queryString = '';
         }
 
+        /* Ensure plugin path is defined */
+        if (!isset($this->pluginPath))
+            $this->define_locationAndPath();
+
         /* Complete file path */
         $filePath = $this->pluginPath.$file;
         $file = $this->pluginFolder.$file;
@@ -643,6 +658,17 @@ abstract class Plugin extends CaMykSLibrary {
 
         /* File not found, return default value */
         return '';
+    }
+
+    /**
+     * Return admin mode link.
+     * @param array $params
+     * @param string|null $URLMode
+     * @return string
+     */
+    public function get_adminLink(array $params=array(), ?string $URLMode=null): string {
+        global $CaMykS;
+        return $CaMykS->get_adminLink($this->libraryName, $params, $URLMode);
     }
 
     /**
